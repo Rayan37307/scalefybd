@@ -1,210 +1,101 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, BarChart3, Zap, TrendingUp, CheckCircle } from 'lucide-react'
+import { ArrowRight, Globe, TrendingUp, BarChart3, RefreshCw, Check, X, Menu } from 'lucide-react'
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
-    <main className="bg-background text-foreground">
-      {/* Navigation */}
+    <main className="bg-background text-foreground overflow-x-hidden">
+
+      {/* Nav */}
       <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">S</span>
-            </div>
-            <span className="font-bold text-xl">Scalefy</span>
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link href="/" className="font-bold text-xl">Scalefy</Link>
+          <div className="hidden md:flex items-center gap-8 text-sm">
+            <Link href="#services" className="hover:text-primary transition-colors">Services</Link>
+            <Link href="#how-we-work" className="hover:text-primary transition-colors">How We Work</Link>
+            <Link href="#results" className="hover:text-primary transition-colors">Results</Link>
+            <Link href="#contact" className="hover:text-primary transition-colors">Contact</Link>
           </div>
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="#approach" className="text-sm hover:text-muted-foreground transition">Approach</Link>
-            <Link href="#services" className="text-sm hover:text-muted-foreground transition">Services</Link>
-            <Link href="#results" className="text-sm hover:text-muted-foreground transition">Results</Link>
-            <Link href="#contact" className="text-sm hover:text-muted-foreground transition">Contact</Link>
-          </div>
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">Get Started</Button>
+          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground hidden md:flex">
+            Get a Growth Breakdown
+          </Button>
+          <button
+            className="md:hidden p-2 rounded-md hover:bg-muted transition-colors"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+        {menuOpen && (
+          <div className="md:hidden border-t border-border bg-background px-6 py-4 flex flex-col gap-4">
+            {[
+              { href: '#services', label: 'Services' },
+              { href: '#how-we-work', label: 'How We Work' },
+              { href: '#results', label: 'Results' },
+              { href: '#contact', label: 'Contact' },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm hover:text-primary transition-colors"
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground mt-2 w-full">
+              Get a Growth Breakdown
+            </Button>
+          </div>
+        )}
       </nav>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-20 pb-32 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div className="flex flex-col gap-8">
-              <div className="inline-block">
-                <span className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Growth Agency</span>
-              </div>
-              
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight text-pretty">
-                We Scale Ecommerce Brands Past Their <span className="text-primary">Growth Plateaus</span>
-              </h1>
-              
-              <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-                Over <strong className="text-foreground">$50M+ generated for 40+ brands</strong> through data-driven ad strategy and conversion optimization. We turn growth barriers into breakthrough opportunities.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground text-base gap-2">
-                  Schedule Consultation <ArrowRight className="w-4 h-4" />
-                </Button>
-                <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/5">
-                  See Our Work
-                </Button>
-              </div>
-
-              {/* Quick Stats */}
-              <div className="grid grid-cols-3 gap-4 pt-8 border-t border-border">
-                <div>
-                  <div className="text-3xl font-bold">300%</div>
-                  <p className="text-sm text-muted-foreground">Avg Revenue Growth</p>
-                </div>
-                <div>
-                  <div className="text-3xl font-bold">40+</div>
-                  <p className="text-sm text-muted-foreground">Brands Scaled</p>
-                </div>
-                <div>
-                  <div className="text-3xl font-bold">$50M+</div>
-                  <p className="text-sm text-muted-foreground">Generated Revenue</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Visual - Revenue Growth Chart */}
-            <div className="relative hidden lg:block h-96">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl blur-3xl"></div>
-              <div className="relative h-full bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl border border-border flex flex-col items-center justify-center p-8">
-                {/* Simplified Line Chart */}
-                <div className="w-full h-full flex flex-col justify-end gap-2 pb-6">
-                  <div className="flex items-end justify-between gap-1 h-48">
-                    {[2, 3, 4, 6, 8, 11, 14, 16, 18, 20, 22, 24].map((height, i) => (
-                      <div key={i} className="flex-1 bg-primary/60 rounded-t transition-all hover:bg-primary" style={{height: `${height * 8}px`}}></div>
-                    ))}
-                  </div>
-                  <div className="text-center mt-4">
-                    <p className="text-sm font-semibold text-foreground">18-Month Revenue Growth</p>
-                    <p className="text-xs text-muted-foreground mt-1">Average client trajectory: $2M → $8.5M</p>
-                  </div>
-                </div>
-              </div>
+      {/* Hero */}
+      <section className="pt-24 pb-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-4xl">
+            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-6 bg-primary/10 px-3 py-1 rounded-full">
+              Ecommerce Growth Studio
+            </span>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl leading-[1.1] mb-6">
+              We build and scale ecommerce brands end-to-end.
+            </h1>
+            <p className="text-xl text-muted-foreground mb-4 max-w-2xl leading-relaxed">
+              Custom ecommerce websites, powerful dashboards, and performance-driven growth systems that turn traffic into predictable revenue.
+            </p>
+            <p className="text-lg font-semibold mb-10">
+              No guesswork. No disconnected marketing. Just one integrated system built for growth.
+            </p>
+            <div className="flex flex-wrap gap-4 mb-16">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 text-base h-12 px-6">
+                Get a Growth Breakdown <ArrowRight className="w-4 h-4" />
+              </Button>
+              <Button size="lg" variant="outline" className="border-border hover:border-primary hover:text-primary h-12 px-6 text-base">
+                See Our Work
+              </Button>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Approach Section */}
-      <section id="approach" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-4">Our Approach</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              We combine data-driven strategy with creative execution to unlock your ecommerce potential.
+          <div className="border-t border-border pt-10">
+            <p className="text-xs text-muted-foreground mb-8 uppercase tracking-widest font-medium">
+              Trusted by ambitious ecommerce brands
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: TrendingUp,
-                title: 'Strategic Audit',
-                description: 'Deep dive into your business. We analyze your funnel, competitors, and market to identify growth opportunities.'
-              },
-              {
-                icon: Zap,
-                title: 'Custom Roadmap',
-                description: 'Build a tailored growth plan. Quarter-by-quarter milestones designed specifically for your ecommerce goals.'
-              },
-              {
-                icon: CheckCircle,
-                title: 'Execution & Optimization',
-                description: 'We implement, test, and optimize. From paid ads to conversion rate, every channel drives measurable results.'
-              }
-            ].map((step, idx) => (
-              <div key={idx} className="relative p-8 bg-background border border-border rounded-xl hover:border-primary/50 transition group">
-                <div className="absolute -top-4 -left-4 w-10 h-10 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold text-sm">
-                  {idx + 1}
-                </div>
-                <step.icon className="w-10 h-10 text-primary mb-4 group-hover:scale-110 transition" />
-                <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="services" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-4">Our Core Services</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A complete ecommerce growth toolkit. We handle strategy, execution, and optimization across the entire customer journey.
-            </p>
-          </div>
-
-          {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-            {[
-              {
-                title: 'Ecommerce Storefront & Dashboard Development',
-                description: 'Custom-built storefronts and admin dashboards designed for conversion and operational efficiency.'
-              },
-              {
-                title: 'Paid Advertising Management',
-                description: 'Strategic Google & Meta ad campaigns optimized for profitability, not just volume.'
-              },
-              {
-                title: 'Conversion Rate Optimization',
-                description: 'Testing and optimization across product pages, checkout flows, and landing pages.'
-              },
-              {
-                title: 'Email Marketing & Automation',
-                description: 'Retention-focused email programs that drive repeat revenue and customer loyalty.'
-              },
-              {
-                title: 'Funnel Analysis & Strategy',
-                description: 'Deep-dive audits identifying bottlenecks and growth opportunities in your entire funnel.'
-              },
-              {
-                title: 'Customer Analytics & Insights',
-                description: 'Data strategy and dashboards that inform every growth decision we make.'
-              }
-            ].map((service, idx) => (
-              <div key={idx} className="p-6 bg-background border border-border rounded-lg hover:border-primary/50 hover:shadow-lg transition group">
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition">{service.title}</h3>
-                <p className="text-sm text-muted-foreground">{service.description}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* How We Work - Quick Overview */}
-          <div className="bg-background border border-border rounded-xl p-8 md:p-12">
-            <h3 className="text-2xl font-bold mb-8">How We Work</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {[
-                {
-                  step: '1',
-                  title: 'Audit & Strategy',
-                  details: 'We analyze your business, identify gaps, and build a custom growth roadmap tailored to your goals.'
-                },
-                {
-                  step: '2',
-                  title: 'Implementation',
-                  details: 'Our team executes across paid ads, conversion optimization, and retention—managing everything end-to-end.'
-                },
-                {
-                  step: '3',
-                  title: 'Testing & Optimization',
-                  details: 'We continuously test, measure, and refine. Every tactic is tracked against your KPIs for measurable results.'
-                }
-              ].map((item, idx) => (
-                <div key={idx} className="flex flex-col">
-                  <div className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold mb-4">
-                    {item.step}
-                  </div>
-                  <h4 className="text-lg font-bold mb-2">{item.title}</h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{item.details}</p>
+                { value: '$50M+', label: 'Revenue Generated' },
+                { value: '40+', label: 'Brands Scaled' },
+                { value: '300%', label: 'Avg Growth Increase' },
+                { value: '92%', label: 'Client Retention' },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <div className="text-4xl font-bold">{stat.value}</div>
+                  <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -212,164 +103,276 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Results Section */}
-      <section id="results" className="py-20 px-4 sm:px-6 lg:px-8 bg-primary text-primary-foreground">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-16 text-center">Results That Speak</h2>
+      {/* Problem */}
+      <section className="py-24 px-6 bg-foreground text-background">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl sm:text-5xl leading-tight mb-2">
+            Most ecommerce brands don't have a traffic problem.
+          </h2>
+          <h2 className="text-4xl sm:text-5xl leading-tight text-primary mb-14">
+            They have a system problem.
+          </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <p className="text-lg text-background/60 mb-6">You can:</p>
+          <div className="space-y-3 mb-10">
+            {['Run ads', 'Improve your website', 'Send emails'].map((item) => (
+              <div key={item} className="flex items-center gap-3">
+                <X className="w-5 h-5 text-primary/50 flex-shrink-0" />
+                <span className="text-xl font-medium text-background/40 line-through decoration-primary/40">{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-xl text-background/70 mb-8">
+            But if they don't work together, growth always hits a ceiling.
+          </p>
+          <p className="text-2xl font-bold text-background mb-1">That's where we come in.</p>
+          <p className="text-4xl font-bold text-primary">We build the entire engine.</p>
+        </div>
+      </section>
+
+      {/* What We Do */}
+      <section id="services" className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-14">
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">What We Do</span>
+            <h2 className="text-4xl sm:text-5xl mt-3">One studio. Four systems.</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              { metric: '300%', label: 'Avg Revenue Increase', desc: 'Within 12 months' },
-              { metric: '45%', label: 'Conversion Rate Lift', desc: 'Across all channels' },
-              { metric: '2.5x', label: 'ROAS Improvement', desc: 'In paid advertising' },
-              { metric: '92%', label: 'Client Retention', desc: 'Highest in industry' }
-            ].map((result, idx) => (
-              <div key={idx} className="text-center">
-                <div className="text-5xl font-bold mb-2">{result.metric}</div>
-                <h3 className="font-semibold mb-1">{result.label}</h3>
-                <p className="text-primary-foreground/70 text-sm">{result.desc}</p>
+              {
+                icon: Globe,
+                title: 'Custom Ecommerce Development',
+                desc: 'High-performance storefronts built for conversion, speed, and scalability. We design and develop ecommerce platforms that don\'t just look good—they sell.',
+              },
+              {
+                icon: TrendingUp,
+                title: 'Growth & Paid Ads Systems',
+                desc: 'Meta + Google ad systems built for profitability, not vanity metrics. We focus on CAC, ROAS, and scalable acquisition loops.',
+              },
+              {
+                icon: BarChart3,
+                title: 'Custom Dashboards & Analytics',
+                desc: 'Real-time business visibility. Track revenue, ad performance, customer behavior, and funnel leaks so decisions come from data, not guesswork.',
+              },
+              {
+                icon: RefreshCw,
+                title: 'Conversion & Retention Engine',
+                desc: 'We optimize your entire funnel: landing pages, product pages, checkout flow, and email automation. More conversions. More repeat buyers.',
+              },
+            ].map((s) => (
+              <div key={s.title} className="p-8 border border-border rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all group">
+                <s.icon className="w-10 h-10 text-primary mb-5" />
+                <h3 className="text-xl font-bold mb-3">{s.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Case Study Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="relative h-80 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl border border-border overflow-hidden">
-              {/* Before/After Revenue Comparison */}
-              <div className="h-full flex items-center justify-center p-8">
-                <div className="flex gap-8 w-full h-full items-end justify-center">
-                  {/* Before */}
-                  <div className="text-center">
-                    <div className="w-24 h-32 bg-primary/30 rounded-t mb-3 flex items-end justify-center pb-2">
-                      <span className="text-xs font-bold text-primary-foreground">$2M</span>
-                    </div>
-                    <p className="text-xs font-semibold text-foreground">Before</p>
-                    <p className="text-2xs text-muted-foreground">Year 1</p>
-                  </div>
-                  
-                  {/* Arrow */}
-                  <div className="flex items-center gap-2 mb-8">
-                    <div className="w-8 h-0.5 bg-primary"></div>
-                    <ArrowRight className="w-5 h-5 text-primary flex-shrink-0" />
-                    <div className="w-8 h-0.5 bg-primary"></div>
-                  </div>
-                  
-                  {/* After */}
-                  <div className="text-center">
-                    <div className="w-24 h-64 bg-primary rounded-t mb-3 flex items-end justify-center pb-3">
-                      <span className="text-sm font-bold text-primary-foreground">$8.5M</span>
-                    </div>
-                    <p className="text-xs font-semibold text-foreground">After</p>
-                    <p className="text-2xs text-muted-foreground">18 months</p>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Growth percentage overlay */}
-              <div className="absolute top-4 right-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
-                +325% Growth
-              </div>
-            </div>
-            
-            <div className="flex flex-col gap-6">
-              <div>
-                <span className="text-sm font-semibold text-primary uppercase">Case Study</span>
-                <h3 className="text-3xl sm:text-4xl font-bold mt-2">From $2M to $8.5M in 18 Months</h3>
-              </div>
-              
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                A mid-market fashion brand was plateauing at $2M annual revenue. We identified critical gaps in their funnel, optimized their ad spend strategy, and implemented a comprehensive email retention program.
-              </p>
+      {/* How We Work */}
+      <section id="how-we-work" className="py-24 px-6 bg-muted/40">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-14">
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">Process</span>
+            <h2 className="text-4xl sm:text-5xl mt-3">Simple system. Serious execution.</h2>
+          </div>
 
-              <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {[
+              {
+                step: '01',
+                title: 'Audit & Opportunity Mapping',
+                desc: 'We break down your entire business: traffic, funnel, product, retention, ads. We find what\'s leaking money.',
+                points: ['Traffic analysis', 'Funnel breakdown', 'Product + retention audit', 'Ad structure review'],
+              },
+              {
+                step: '02',
+                title: 'Build the System',
+                desc: 'We design and develop everything connected.',
+                points: ['Ecommerce platform', 'Tracking + dashboards', 'Ad structure', 'Conversion funnels'],
+              },
+              {
+                step: '03',
+                title: 'Scale & Optimize',
+                desc: 'We don\'t "launch and leave". We test aggressively, optimize weekly, and scale what prints profit.',
+                points: ['Weekly optimization', 'Aggressive testing', 'Scale winning channels', 'Monthly reporting'],
+              },
+            ].map((step) => (
+              <div key={step.step}>
+                <div className="text-7xl font-bold text-primary/15 leading-none mb-4">{step.step}</div>
+                <h3 className="text-xl font-bold mb-3">{step.title}</h3>
+                <p className="text-muted-foreground text-sm mb-5 leading-relaxed">{step.desc}</p>
+                <ul className="space-y-2">
+                  {step.points.map((p) => (
+                    <li key={p} className="flex items-center gap-2 text-sm">
+                      <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Results */}
+      <section id="results" className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-14">
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">Results</span>
+            <h2 className="text-4xl sm:text-5xl mt-3">Real numbers. Real scale.</h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14">
+            {[
+              { value: '300%', label: 'Average Revenue Growth', sub: '12 months' },
+              { value: '45%', label: 'Conversion Rate Increase', sub: 'Avg across clients' },
+              { value: '2.5x', label: 'ROAS Improvement', sub: 'Paid ad accounts' },
+              { value: '38%', label: 'Lower Acquisition Cost', sub: 'After optimization' },
+            ].map((m) => (
+              <div key={m.label} className="p-6 bg-primary/5 border border-primary/20 rounded-2xl">
+                <div className="text-4xl font-bold text-primary">{m.value}</div>
+                <p className="font-semibold text-sm mt-1 mb-1">{m.label}</p>
+                <p className="text-xs text-muted-foreground">{m.sub}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Case Study */}
+          <div className="border border-border rounded-2xl overflow-hidden">
+            <div className="bg-primary/10 border-b border-border px-8 py-3">
+              <span className="text-xs font-bold uppercase tracking-widest text-primary">Case Study</span>
+            </div>
+            <div className="p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <h3 className="text-3xl font-bold mb-4">From $2M → $8.5M in 18 Months</h3>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  A mid-market ecommerce brand was stuck at a revenue plateau with rising ad costs and weak retention. We rebuilt their system from scratch.
+                </p>
+                <p className="text-sm font-semibold mb-3 uppercase tracking-wider text-muted-foreground">What changed:</p>
+                <ul className="space-y-3 mb-0">
+                  {[
+                    'Redesigned conversion-focused storefront',
+                    'Rebuilt paid ads structure for profitability',
+                    'Implemented retention email automation',
+                    'Created performance tracking dashboard',
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-sm">
+                      <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
                 {[
-                  'Increased conversion rate from 1.2% to 2.8%',
-                  'Reduced customer acquisition cost by 38%',
-                  'Built email program generating 22% of revenue',
-                  'Scaled paid ad budget 4.2x profitably'
-                ].map((point, idx) => (
-                  <div key={idx} className="flex gap-3">
-                    <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <p>{point}</p>
+                  { value: '1.2% → 2.8%', label: 'Conversion rate' },
+                  { value: '4.2x', label: 'Scaled ad spend profitably' },
+                  { value: '22%', label: 'Revenue from email alone' },
+                  { value: '+325%', label: 'Total revenue growth' },
+                ].map((r) => (
+                  <div key={r.label} className="bg-primary/5 border border-primary/20 rounded-xl p-5 text-center">
+                    <div className="text-2xl font-bold text-primary">{r.value}</div>
+                    <p className="text-xs text-muted-foreground mt-1 leading-snug">{r.label}</p>
                   </div>
                 ))}
               </div>
-
-              <Button className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground text-base gap-2 mt-4">
-                View All Case Studies <ArrowRight className="w-4 h-4" />
-              </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-6">Ready to Scale?</h2>
-          <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-            Let&apos;s talk about your growth goals. Book a free consultation with our team to explore opportunities for your ecommerce business.
+      {/* Why It Works */}
+      <section className="py-24 px-6 bg-foreground text-background">
+        <div className="max-w-4xl mx-auto text-center">
+          <span className="text-xs font-semibold uppercase tracking-widest text-primary mb-6 inline-block">
+            Why It Works
+          </span>
+          <h2 className="text-4xl sm:text-5xl mb-4">
+            Because we don't treat your business like separate pieces.
+          </h2>
+          <p className="text-lg text-background/60 mb-12">We connect everything:</p>
+
+          <div className="flex flex-wrap items-center justify-center gap-y-3 gap-x-1">
+            {['Traffic', 'Storefront', 'Conversion', 'Retention', 'Analytics', 'Scaling'].map((item, i, arr) => (
+              <div key={item} className="flex items-center gap-1">
+                <span className="bg-primary/20 text-primary px-4 py-2 rounded-full text-sm font-semibold border border-primary/30">
+                  {item}
+                </span>
+                {i < arr.length - 1 && <ArrowRight className="w-4 h-4 text-primary/50 flex-shrink-0" />}
+              </div>
+            ))}
+          </div>
+
+          <p className="text-2xl font-bold text-primary mt-12">
+            That's how modern ecommerce actually grows.
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground text-base gap-2">
-              Schedule Free Consultation <ArrowRight className="w-4 h-4" />
-            </Button>
-            <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/5">
-              hello@scalefy.com
-            </Button>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section id="contact" className="py-24 px-6">
+        <div className="max-w-xl mx-auto text-center">
+          <h2 className="text-4xl sm:text-5xl mb-6">Ready to build a real growth system?</h2>
+          <p className="text-lg text-muted-foreground mb-4">If you're tired of:</p>
+          <ul className="space-y-2 mb-8 text-left max-w-xs mx-auto">
+            {['Guessing what\'s working', 'Wasting ad spend', 'Hitting revenue ceilings'].map((pain) => (
+              <li key={pain} className="flex items-center gap-2 text-muted-foreground text-sm">
+                <X className="w-4 h-4 text-primary/50 flex-shrink-0" />
+                {pain}
+              </li>
+            ))}
+          </ul>
+          <p className="text-2xl font-bold mb-8">Let's fix the system.</p>
+          <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 text-base h-12 px-8 w-full sm:w-auto">
+            Get Your Growth Breakdown <ArrowRight className="w-4 h-4" />
+          </Button>
+          <p className="text-sm text-muted-foreground mt-4">
+            We'll analyze your current setup and show exactly what's blocking scale.
+          </p>
+
+          <div className="mt-12 pt-8 border-t border-border space-y-1">
+            <p className="font-semibold">hello@scalefy.com</p>
+            <p className="text-sm text-muted-foreground">Schedule a call anytime</p>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-primary text-primary-foreground py-12 px-4 sm:px-6 lg:px-8 border-t border-primary/20">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <footer className="border-t border-border py-14 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-primary-foreground rounded flex items-center justify-center">
-                  <span className="text-primary font-bold text-lg">S</span>
-                </div>
-                <span className="font-bold text-lg">Scalefy</span>
+              <div className="text-2xl font-bold mb-3">Scalefy</div>
+              <p className="text-muted-foreground max-w-sm leading-relaxed text-sm">
+                We build and scale ecommerce systems that convert traffic into predictable revenue.
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">Services</p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {['Strategy', 'Development', 'Growth', 'Analytics', 'Optimization'].map((s) => (
+                  <span key={s} className="text-sm text-muted-foreground bg-muted/60 border border-border px-3 py-1 rounded-full">
+                    {s}
+                  </span>
+                ))}
               </div>
-              <p className="text-primary-foreground/70 text-sm">Growth agency for ambitious ecommerce brands.</p>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-4">Company</h4>
-              <ul className="space-y-2 text-sm text-primary-foreground/70">
-                <li><Link href="#" className="hover:text-primary-foreground transition">About</Link></li>
-                <li><Link href="#" className="hover:text-primary-foreground transition">Blog</Link></li>
-                <li><Link href="#" className="hover:text-primary-foreground transition">Careers</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-4">Services</h4>
-              <ul className="space-y-2 text-sm text-primary-foreground/70">
-                <li><Link href="#" className="hover:text-primary-foreground transition">Strategy</Link></li>
-                <li><Link href="#" className="hover:text-primary-foreground transition">Analytics</Link></li>
-                <li><Link href="#" className="hover:text-primary-foreground transition">Optimization</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-4">Contact</h4>
-              <p className="text-sm text-primary-foreground/70 mb-2">hello@scalefy.com</p>
-              <p className="text-sm text-primary-foreground/70">Schedule a call anytime</p>
+              <div className="space-y-1 text-sm text-muted-foreground">
+                <p>hello@scalefy.com</p>
+                <p>Schedule a call anytime</p>
+              </div>
             </div>
           </div>
-          
-          <div className="border-t border-primary-foreground/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/70">
-            <p>&copy; 2026 Scalefy. All rights reserved.</p>
+
+          <div className="border-t border-border pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+            <p>© 2026 Scalefy. All rights reserved.</p>
             <div className="flex gap-6">
-              <Link href="#" className="hover:text-primary-foreground transition">Privacy</Link>
-              <Link href="#" className="hover:text-primary-foreground transition">Terms</Link>
+              <Link href="#" className="hover:text-foreground transition-colors">Privacy</Link>
+              <Link href="#" className="hover:text-foreground transition-colors">Terms</Link>
             </div>
           </div>
         </div>
