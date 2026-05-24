@@ -1,18 +1,105 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, Globe, TrendingUp, BarChart3, RefreshCw, Check, X, Menu } from 'lucide-react'
+import { useScrollAnimation } from '@/hooks/useScrollAnimation'
+import { useStaggerAnimation } from '@/hooks/useLoadAnimation'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const heroRef = useRef<HTMLElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const caseStudyRef = useRef<HTMLDivElement>(null)
+  const footerRef = useRef<HTMLElement>(null)
+  const ctaRef = useRef<HTMLElement>(null)
+
+  const problemRef = useScrollAnimation()
+  const whyItWorksRef = useScrollAnimation()
+  const servicesHeaderRef = useScrollAnimation({ y: 20, duration: 0.7 })
+  const howWeWorkHeaderRef = useScrollAnimation({ y: 20, duration: 0.7 })
+  const resultsHeaderRef = useScrollAnimation({ y: 20, duration: 0.7 })
+
+  const servicesRef = useStaggerAnimation()
+  const howWeWorkRef = useStaggerAnimation({ stagger: 0.15 })
+  const resultsMetricsRef = useStaggerAnimation({ stagger: 0.1 })
+  const chainRef = useStaggerAnimation({ stagger: 0.08, y: 10 })
+
+  // Nav on load
+  useEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+    const ctx = gsap.context(() => {
+      gsap.fromTo(nav, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' })
+    })
+    return () => ctx.revert()
+  }, [])
+
+  // Hero timeline on load
+  useEffect(() => {
+    const hero = heroRef.current
+    if (!hero) return
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ delay: 0.2 })
+      tl.fromTo('.hero-badge', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' })
+        .fromTo('.hero-heading', { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, '-=0.2')
+        .fromTo('.hero-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.12 }, '-=0.4')
+        .fromTo('.hero-buttons', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.3')
+        .fromTo('.hero-stats', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.1 }, '-=0.2')
+    }, hero)
+    return () => ctx.revert()
+  }, [])
+
+  // Case study fade in
+  useEffect(() => {
+    const el = caseStudyRef.current
+    if (!el) return
+    const ctx = gsap.context(() => {
+      gsap.fromTo(el, { opacity: 0, y: 40 }, {
+        opacity: 1, y: 0, duration: 0.9, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+      })
+    })
+    return () => ctx.revert()
+  }, [])
+
+  // CTA fade in
+  useEffect(() => {
+    const el = ctaRef.current
+    if (!el) return
+    const ctx = gsap.context(() => {
+      gsap.fromTo(el, { opacity: 0, y: 40 }, {
+        opacity: 1, y: 0, duration: 0.9, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+      })
+    })
+    return () => ctx.revert()
+  }, [])
+
+  // Footer fade in
+  useEffect(() => {
+    const el = footerRef.current
+    if (!el) return
+    const ctx = gsap.context(() => {
+      gsap.fromTo(el, { opacity: 0, y: 30 }, {
+        opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
+      })
+    })
+    return () => ctx.revert()
+  }, [])
 
   return (
     <main className="bg-background text-foreground overflow-x-hidden">
 
       {/* Nav */}
-      <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+      <nav ref={navRef} className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="font-bold text-xl">Scalefy</Link>
           <div className="hidden md:flex items-center gap-8 text-sm">
@@ -57,22 +144,22 @@ export default function Home() {
       </nav>
 
       {/* Hero */}
-      <section className="pt-24 pb-20 px-6">
+      <section ref={heroRef} className="pt-24 pb-20 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl">
-            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-6 bg-primary/10 px-3 py-1 rounded-full">
+            <span className="hero-badge inline-block text-xs font-semibold uppercase tracking-widest text-primary mb-6 bg-primary/10 px-3 py-1 rounded-full">
               Ecommerce Growth Studio
             </span>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl leading-[1.1] mb-6">
+            <h1 className="hero-heading text-5xl sm:text-6xl lg:text-7xl leading-[1.1] mb-6">
               We build and scale ecommerce brands end-to-end.
             </h1>
-            <p className="text-xl text-muted-foreground mb-4 max-w-2xl leading-relaxed">
+            <p className="hero-sub text-xl text-muted-foreground mb-4 max-w-2xl leading-relaxed">
               Custom ecommerce websites, powerful dashboards, and performance-driven growth systems that turn traffic into predictable revenue.
             </p>
-            <p className="text-lg font-semibold mb-10">
+            <p className="hero-sub text-lg font-semibold mb-10">
               No guesswork. No disconnected marketing. Just one integrated system built for growth.
             </p>
-            <div className="flex flex-wrap gap-4 mb-16">
+            <div className="hero-buttons flex flex-wrap gap-4 mb-16">
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 text-base h-12 px-6">
                 Get a Growth Breakdown <ArrowRight className="w-4 h-4" />
               </Button>
@@ -93,7 +180,7 @@ export default function Home() {
                 { value: '300%', label: 'Avg Growth Increase' },
                 { value: '92%', label: 'Client Retention' },
               ].map((stat) => (
-                <div key={stat.label}>
+                <div key={stat.label} className="hero-stats">
                   <div className="text-4xl font-bold">{stat.value}</div>
                   <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
                 </div>
@@ -104,7 +191,7 @@ export default function Home() {
       </section>
 
       {/* Problem */}
-      <section className="py-24 px-6 bg-foreground text-background">
+      <section ref={problemRef} className="py-24 px-6 bg-foreground text-background">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl sm:text-5xl leading-tight mb-2">
             Most ecommerce brands don't have a traffic problem.
@@ -134,17 +221,17 @@ export default function Home() {
       {/* What We Do */}
       <section id="services" className="py-24 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-14">
+          <div ref={servicesHeaderRef} className="mb-14">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">What We Do</span>
             <h2 className="text-4xl sm:text-5xl mt-3">One studio. Four systems.</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div ref={servicesRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               {
                 icon: Globe,
                 title: 'Custom Ecommerce Development',
-                desc: 'High-performance storefronts built for conversion, speed, and scalability. We design and develop ecommerce platforms that don\'t just look good—they sell.',
+                desc: "High-performance storefronts built for conversion, speed, and scalability. We design and develop ecommerce platforms that don't just look good—they sell.",
               },
               {
                 icon: TrendingUp,
@@ -175,17 +262,17 @@ export default function Home() {
       {/* How We Work */}
       <section id="how-we-work" className="py-24 px-6 bg-muted/40">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-14">
+          <div ref={howWeWorkHeaderRef} className="mb-14">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">Process</span>
             <h2 className="text-4xl sm:text-5xl mt-3">Simple system. Serious execution.</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div ref={howWeWorkRef} className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
               {
                 step: '01',
                 title: 'Audit & Opportunity Mapping',
-                desc: 'We break down your entire business: traffic, funnel, product, retention, ads. We find what\'s leaking money.',
+                desc: "We break down your entire business: traffic, funnel, product, retention, ads. We find what's leaking money.",
                 points: ['Traffic analysis', 'Funnel breakdown', 'Product + retention audit', 'Ad structure review'],
               },
               {
@@ -222,12 +309,12 @@ export default function Home() {
       {/* Results */}
       <section id="results" className="py-24 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-14">
+          <div ref={resultsHeaderRef} className="mb-14">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">Results</span>
             <h2 className="text-4xl sm:text-5xl mt-3">Real numbers. Real scale.</h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14">
+          <div ref={resultsMetricsRef} className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14">
             {[
               { value: '300%', label: 'Average Revenue Growth', sub: '12 months' },
               { value: '45%', label: 'Conversion Rate Increase', sub: 'Avg across clients' },
@@ -243,7 +330,7 @@ export default function Home() {
           </div>
 
           {/* Case Study */}
-          <div className="border border-border rounded-2xl overflow-hidden">
+          <div ref={caseStudyRef} className="border border-border rounded-2xl overflow-hidden">
             <div className="bg-primary/10 border-b border-border px-8 py-3">
               <span className="text-xs font-bold uppercase tracking-widest text-primary">Case Study</span>
             </div>
@@ -287,7 +374,7 @@ export default function Home() {
       </section>
 
       {/* Why It Works */}
-      <section className="py-24 px-6 bg-foreground text-background">
+      <section ref={whyItWorksRef} className="py-24 px-6 bg-foreground text-background">
         <div className="max-w-4xl mx-auto text-center">
           <span className="text-xs font-semibold uppercase tracking-widest text-primary mb-6 inline-block">
             Why It Works
@@ -297,7 +384,7 @@ export default function Home() {
           </h2>
           <p className="text-lg text-background/60 mb-12">We connect everything:</p>
 
-          <div className="flex flex-wrap items-center justify-center gap-y-3 gap-x-1">
+          <div ref={chainRef} className="flex flex-wrap items-center justify-center gap-y-3 gap-x-1">
             {['Traffic', 'Storefront', 'Conversion', 'Retention', 'Analytics', 'Scaling'].map((item, i, arr) => (
               <div key={item} className="flex items-center gap-1">
                 <span className="bg-primary/20 text-primary px-4 py-2 rounded-full text-sm font-semibold border border-primary/30">
@@ -315,12 +402,12 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section id="contact" className="py-24 px-6">
+      <section ref={ctaRef} id="contact" className="py-24 px-6">
         <div className="max-w-xl mx-auto text-center">
           <h2 className="text-4xl sm:text-5xl mb-6">Ready to build a real growth system?</h2>
           <p className="text-lg text-muted-foreground mb-4">If you're tired of:</p>
           <ul className="space-y-2 mb-8 text-left max-w-xs mx-auto">
-            {['Guessing what\'s working', 'Wasting ad spend', 'Hitting revenue ceilings'].map((pain) => (
+            {["Guessing what's working", 'Wasting ad spend', 'Hitting revenue ceilings'].map((pain) => (
               <li key={pain} className="flex items-center gap-2 text-muted-foreground text-sm">
                 <X className="w-4 h-4 text-primary/50 flex-shrink-0" />
                 {pain}
@@ -343,7 +430,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border py-14 px-6">
+      <footer ref={footerRef} className="border-t border-border py-14 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
             <div>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist_Mono, Host_Grotesk, Hanken_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { SmoothScroll } from '@/components/smooth-scroll'
 import './globals.css'
 
 const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -38,6 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`bg-background ${hostGrotesk.variable} ${hankenGrotesk.variable} ${_geistMono.variable}`}>
       <body className="font-sans antialiased">
+        <SmoothScroll />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
